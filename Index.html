@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cff</title>
+</head>
+<body>
+
+  <h2>ls</h2>
+
+  <button id="btnConsultar">Prc</button>
+
+  <pre id="resultado">res</pre>
+
+  <script>
+    const listaDNI = ["23849644","74040761","75866905","77234424","72009854","72496042","76028160","74040795","77685909","75164882","47473782","74065073","71745024","72034786","76191233","72018383","74041582","62732809","75626548","71302319","77147454","77423648","76695093","72043110","73962036","78021740","72009779","76243017","74473373","77170773","72033282","70413656","75167151","43513227","72034738","77483850","73527050","72106533",
+    ];
+
+    const token = 'mSBQoKrOwVQlJokiDxxIgsoJSUrpWWnaYyR';
+
+    document.getElementById('btnConsultar').addEventListener('click', async () => {
+      const resultado = document.getElementById('resultado');
+
+      resultado.textContent = '';
+    for(let dni of listaDNI){
+      const url = `https://ww2.desarrollo21.pe/api/reniec/${dni}`;
+
+        const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+        }
+       
+       
+    });
+   
+       
+
+    const data = await response.json();
+    resultado.textContent+= `(${response.status}): ${JSON.stringify(data)}\n`;
+   
+    }
+        resultado.textContent += `----------------------\n`;
+       
+      }
+    );
+  </script>
+
+</body>
+</html>
+
